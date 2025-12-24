@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayıt Ol | Berat Özsoy Blog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="assets/images/profile.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/images/profile.jpg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #050b16 0%, #0f172a 50%, #1e2438 100%);
+      color: #f1f5f9;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding-top: 80px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+      z-index: 0;
+    }
+    
+    .auth-box {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(24px);
+      padding: 40px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(2,6,23,0.65);
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(148,163,184,0.3);
+    }
+    
+    .auth-box h2 {
+      margin-bottom: 30px;
+      color: #e2e8f0;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1d4ed8 0%, #14b8a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .auth-box input {
+      width: 100%;
+      padding: 15px 20px;
+      margin: 10px 0;
+      border: 2px solid rgba(148,163,184,0.3);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(15,23,42,0.6);
+      color: #e2e8f0;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .auth-box input:focus {
+      border-color: #1d4ed8;
+      background: rgba(15,23,42,0.85);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+    }
+    
+    .auth-box button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #14b8a6 100%);
+      color: #f8fafc;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 10px;
+      box-shadow: 0 12px 30px rgba(15,118,110,0.35);
+    }
+    
+    .auth-box button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(15,118,110,0.4);
+    }
+    
+    .auth-box button:active {
+      transform: translateY(0);
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(148,163,184,0.4);
+    }
+    
+    .divider span {
+      padding: 0 15px;
+    }
+    
+    .social-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    
+    .social-btn {
+      width: 100%;
+      padding: 12px 20px;
+      border: 2px solid rgba(148,163,184,0.3);
+      border-radius: 12px;
+      background: rgba(15,23,42,0.7);
+      color: #e2e8f0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+    
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .social-btn.google {
+      border-color: #db4437;
+      color: #db4437;
+    }
+    
+    .social-btn.google:hover {
+      background: #db4437;
+      color: #fff;
+    }
+    
+    .social-btn.facebook {
+      border-color: #1877f2;
+      color: #1877f2;
+    }
+    
+    .social-btn.facebook:hover {
+      background: #1877f2;
+      color: #fff;
+    }
+    
+    .social-btn.instagram {
+      border-color: #e4405f;
+      color: #e4405f;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+      border: none;
+    }
+    
+    .social-btn.instagram:hover {
+      opacity: 0.9;
+      transform: translateY(-2px) scale(1.02);
+    }
+    
+    .auth-box p {
+      margin-top: 20px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    
+    .auth-box a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .auth-box a:hover {
+      color: #14b8a6;
+    }
+    
+    .auth-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 600;
+      z-index: 10000;
+      opacity: 0;
+      transform: translateX(400px);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .auth-notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .auth-notification-success {
+      background: linear-gradient(135deg, #1d4ed8 0%, #14b8a6 100%);
+    }
+    
+    .auth-notification-error {
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; width: 100%;">
+    <div class="container">
+      <h1 class="logo"><a href="index.html" style="color:#fff; text-decoration:none;">Berat Özsoy | Teknoloji Blog</a></h1>
+      <button id="theme-toggle" class="theme-toggle">🌙</button>
+      <nav>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="categories.html">Kategoriler</a></li>
+          <li><a href="archive.html">Arşiv</a></li>
+          <li><a href="profile.html">Profil</a></li>
+          <li><a href="about.html">Hakkında</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+          <li><a href="giris.html">Giris Yap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="auth-box">
+    <h2>Kayıt Ol</h2>
+    
+    <div class="social-buttons">
+      <button class="social-btn google" onclick="socialAuth.signInWithGoogle()">
+        Google ile Kayıt Ol
+      </button>
+      <button class="social-btn facebook" onclick="socialAuth.signInWithFacebook()">
+        Facebook ile Kayıt Ol
+      </button>
+      <button class="social-btn instagram" onclick="socialAuth.signInWithInstagram()">
+        Instagram ile Kayıt Ol
+      </button>
+    </div>
+    
+    <div class="divider">
+      <span>veya</span>
+    </div>
+    
+    <input type="text" id="newUser" placeholder="Kullanıcı Adı" required>
+    <input type="password" id="newPass" placeholder="Şifre" required>
+
+    <button id="registerBtn">Kayıt Ol</button>
+    <p>Zaten hesabın var mı? <a href="giris.html">Giriş yap</a></p>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  
+  <script src="js/config.js"></script>
+  <script src="js/services/firebase.js"></script>
+  <script src="js/services/userService.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById("registerBtn").addEventListener("click", async () => {
+      const user = document.getElementById("newUser").value.trim();
+      const pass = document.getElementById("newPass").value.trim();
+
+      if (!user || !pass) {
+        socialAuth.showError("Lütfen tüm alanları doldurun!");
+        return;
+      }
+
+      if (pass.length < 6) {
+        socialAuth.showError("Şifre en az 6 karakter olmalıdır!");
+        return;
+      }
+
+      localStorage.setItem("username", user);
+      localStorage.setItem("password", pass);
+
+      const userData = {
+        name: user,
+        email: user + '@local.com',
+        provider: 'local',
+        id: 'local_' + user.toLowerCase().replace(/\s+/g, '_') + '_' + Date.now()
+      };
+      
+      // Kullanıcıyı veritabanına kaydet
+      await socialAuth.saveUser(userData);
+      
+      socialAuth.showSuccess("Kayıt başarılı 🎉 Şimdi giriş yapabilirsiniz!");
+      setTimeout(() => {
+        window.location.href = "giris.html";
+      }, 1500);
+    });
+    
+    // Enter tuşu ile kayıt
+    document.getElementById("newPass").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        document.getElementById("registerBtn").click();
+      }
+    });
+  </script>
+</body>
+</html>

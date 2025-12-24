@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PazarX | Sepetim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="index.html">PAZARX</a>
+      <nav>
+        <ul>
+          <li><a href="products.html">Ürünler</a></li>
+          <li><a href="cart.html">Sepet</a></li>
+        </ul>
+      </nav>
+      <div class="actions">
+        <button class="btn-ghost btn">Destek</button>
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">Sipariş Özeti</p>
+      <h1>Sepetiniz</h1>
+
+      <section class="cart-layout">
+        <div id="cart-items" class="card"></div>
+        <aside id="cart-summary" class="summary-card">
+          <h3>Ödeme Özeti</h3>
+          <div class="summary-row">
+            <span>Ara Toplam</span>
+            <strong id="summary-subtotal">₺0</strong>
+          </div>
+          <div class="summary-row">
+            <span>KDV</span>
+            <strong id="summary-tax">₺0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Kargo</span>
+            <strong id="summary-shipping">₺0</strong>
+          </div>
+          <hr />
+          <div class="summary-row summary-total">
+            <span>Genel Toplam</span>
+            <strong id="summary-total">₺0</strong>
+          </div>
+          <button class="btn btn-primary">Güvenli Ödeme</button>
+          <p class="muted"><i class="bi bi-shield-check"></i> 256-bit SSL koruması</p>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/pages/cart.js"></script>
+</body>
+
+</html>
+

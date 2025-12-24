@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Giriş | Yönlendiriliyorsun...</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1877f2, #00c6ff);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+    .callback-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      max-width: 420px;
+      width: 100%;
+    }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,0.2);
+      border-top-color: #fff;
+      margin: 0 auto 20px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .status-message {
+      margin-top: 15px;
+      font-size: 0.95rem;
+    }
+    .status-error {
+      color: #ffecec;
+    }
+  </style>
+</head>
+<body>
+  <div class="callback-box">
+    <div class="spinner"></div>
+    <h2>Facebook hesabın doğrulanıyor...</h2>
+    <p class="status-message" id="statusText">Lütfen tarayıcı penceresini kapatma.</p>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  
+  <script src="js/config.js"></script>
+  <script src="js/services/firebase.js"></script>
+  <script src="js/services/userService.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (async function handleFacebookCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const statusText = document.getElementById('statusText');
+
+      const error = params.get('error');
+      if (error) {
+        statusText.textContent = 'Facebook girişi iptal edildi: ' + error;
+        statusText.classList.add('status-error');
+        return;
+      }
+
+      const code = params.get('code');
+      const returnedState = params.get('state');
+
+      if (!code) {
+        statusText.textContent = 'Facebook girişi başarısız: code parametresi yok.';
+        statusText.classList.add('status-error');
+        return;
+      }
+
+      try {
+        await socialAuth.handleOAuthCallback('facebook', {
+          code,
+          state: returnedState
+        });
+      } catch (err) {
+        console.error('Facebook callback hatası:', err);
+        let errorMessage = 'Facebook girişi başarısız: ' + err.message;
+        
+        if (err.message.includes('Backend sunucusu')) {
+          errorMessage = '⚠️ Backend sunucusu çalışmıyor. Lütfen server/index.js dosyasını başlatın veya demo modunu kullanın.';
+        } else if (err.message.includes('state eşleşmedi')) {
+          errorMessage = '⚠️ Güvenlik doğrulaması başarısız. Lütfen tekrar deneyin.';
+        }
+        
+        statusText.textContent = errorMessage;
+        statusText.classList.add('status-error');
+        
+        setTimeout(() => {
+          window.location.href = 'giris.html';
+        }, 5000);
+      }
+    })();
+  </script>
+</body>
+</html>
+

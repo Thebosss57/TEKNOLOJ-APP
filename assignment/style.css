@@ -1,0 +1,194 @@
+﻿:root {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --primary: #0066ff;
+    --secondary: #f5f7fb;
+    --border: #d9deea;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--secondary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #111;
+}
+
+header {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#appBarTitle {
+    font-weight: 600;
+}
+
+#appBarSearch {
+    display: none;
+    flex: 1;
+    max-width: 260px;
+    border-radius: 999px;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+#appBarSearch::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+main {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.card, .intro-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+    color: #111;
+}
+
+h1, h2 {
+    margin-top: 0;
+}
+
+nav.bottom-nav {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+nav.bottom-nav button {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    padding: 0.75rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    color: #111;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+}
+
+nav.bottom-nav button:active {
+    transform: translateY(2px);
+}
+
+.icon {
+    font-size: 1.2rem;
+}
+
+form {
+    display: grid;
+    gap: 1rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: #333;
+}
+
+input, select, button {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
+button.primary {
+    width: 100%;
+    margin-top: 1rem;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    width: 100%;
+    margin-top: 1.25rem;
+    border: 1px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.result-display {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--secondary);
+    border-radius: 12px;
+    font-weight: 600;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+}
+
+.shopping-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.shopping-card {
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shopping-card strong {
+    font-size: 1.05rem;
+}
+
+.shopping-card span {
+    color: #555;
+}
+
+@media (min-width: 768px) {
+    main {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}

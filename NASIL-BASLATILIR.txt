@@ -1,0 +1,32 @@
+========================================
+  TEKNOLOJI BLOG - NASIL BASLATILIR
+========================================
+
+EN KOLAY YOL: VS CODE LIVE SERVER
+
+1. VS Code'u açın
+2. Proje klasörünü VS Code'da açın
+3. Sağ alt köşede "Go Live" butonuna tıklayın
+   (veya index.html'e sağ tıklayıp "Open with Live Server" seçin)
+4. Tarayıcı otomatik açılacak
+5. Google ile giriş yapabilirsiniz!
+
+ALTERNATIF 1: Python HTTP Server
+
+1. Terminal/PowerShell açın
+2. Şu komutu çalıştırın:
+   python -m http.server 5500
+3. Tarayıcıda http://localhost:5500/index.html açın
+
+ALTERNATIF 2: Node.js HTTP Server
+
+1. Terminal/PowerShell açın
+2. Şu komutu çalıştırın:
+   npx http-server -p 5500
+3. Tarayıcıda http://localhost:5500/index.html açın
+
+ONEMLI: Dosyayı doğrudan açmayın (file:// ile)!
+Mutlaka bir web sunucusu üzerinden açın!
+
+
+

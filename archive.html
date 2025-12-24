@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arşiv | Berat Özsoy Teknoloji Blog</title>
+  <meta name="description" content="Tarihsel olarak blog yazılarını keşfedin ve arşivi inceleyin.">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" href="assets/images/profile.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="assets/images/profile.jpg" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  
+  <header class="navbar">
+    <div class="container">
+      <h1 class="logo"><a href="index.html" style="color:#fff; text-decoration:none;">Berat Özsoy | Teknoloji Blog</a></h1>
+      <button id="theme-toggle" class="theme-toggle">🌙</button>
+      <nav>
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="categories.html">Kategoriler</a></li>
+          <li><a href="archive.html" class="active">Arşiv</a></li>
+          <li><a href="profile.html">Profil</a></li>
+          <li><a href="about.html">Hakkında</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+          <li><a href="giris.html">Giris Yap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Arşiv</h2>
+      <p>Blog yazılarını tarihsel olarak keşfedin</p>
+    </div>
+  </section>
+
+  <main class="container" style="margin-top: 40px; max-width: 900px;">
+    <div id="archiveContainer">
+      <p style="text-align: center; color: #888;">Yükleniyor...</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Berat Özsoy | Pınarhisar MYO</p>
+  </footer>
+
+  <script src="js/posts-data.js"></script>
+  <script src="js/archive.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Okuma Progress Bar
+    function updateProgressBar() {
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollProgress = (scrollTop / (documentHeight - windowHeight)) * 100;
+      
+      const progressBar = document.getElementById('progressBar');
+      if (progressBar) {
+        progressBar.style.width = scrollProgress + '%';
+      }
+    }
+
+    window.addEventListener('scroll', updateProgressBar);
+    window.addEventListener('load', updateProgressBar);
+  </script>
+
+</body>
+</html>
+

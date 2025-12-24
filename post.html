@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Yeni Başlayanlar İçin Web Geliştirme Rehberi | Berat Özsoy Teknoloji Blog</title>
+  <meta name="description" content="HTML, CSS ve JavaScript ile web geliştirme öğrenin. Yeni başlayanlar için kapsamlı rehber ve ipuçları.">
+  <meta name="keywords" content="HTML, CSS, JavaScript, Web Geliştirme, Frontend, Programlama, Eğitim">
+  
+  <meta property="og:title" content="Yeni Başlayanlar İçin Web Geliştirme Rehberi">
+  <meta property="og:description" content="HTML, CSS ve JavaScript ile web geliştirme öğrenin. Kapsamlı rehber ve ipuçları.">
+  <meta property="og:image" content="assets/images/kapak1.jpg">
+  <meta property="og:type" content="article">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="assets/images/profile.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/images/profile.jpg">
+  <style>
+    .fullscreen-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    }
+    
+    .fullscreen-loader.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .fullscreen-loader .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    
+    .fullscreen-loader h1 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 10px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    .fullscreen-loader p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="fullscreen-loader" id="fullscreenLoader">
+    <div class="spinner"></div>
+    <h1>Makale</h1>
+    <p>Yükleniyor...</p>
+  </div>
+
+  <header class="navbar">
+    <div class="container">
+      <h1 class="logo"><a href="index.html" style="color:#fff; text-decoration:none;">Berat Özsoy | Teknoloji Blog</a></h1>
+      <button id="theme-toggle" class="theme-toggle">🌙</button>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Ana Sayfa</a></li>
+          <li><a href="categories.html">Kategoriler</a></li>
+          <li><a href="archive.html">Arşiv</a></li>
+          <li><a href="profile.html">Profil</a></li>
+          <li><a href="about.html">Hakkında</a></li>
+          <li><a href="contact.html">İletişim</a></li>
+          <li><a href="giris.html">Giris Yap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container post-detail">
+    <!-- İçindekiler -->
+    <aside class="toc-box" id="tocBox" aria-label="İçindekiler"></aside>
+
+    <div id="postContent">
+      <p style="text-align: center; color: #888;">Yükleniyor...</p>
+    </div>
+
+    <div id="staticContent" style="display: none;">
+      <h1>Yeni Başlayanlar İçin Web Geliştirme Rehberi</h1>
+  <p><em>Yayın Tarihi: 20 Ekim 2025 • Yazan: Berat Özsoy</em></p>
+
+  <div class="post-actions" style="display: flex; gap: 20px; margin: 20px 0; padding: 15px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee;">
+    <div class="like-container">
+      <button class="like-btn" onclick="toggleLike('post-1')" style="background: transparent; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 25px; transition: all 0.3s;">
+        <span class="like-icon" style="font-size: 1.3rem;">♡</span>
+        <span class="like-count" id="likes-post-1" style="font-weight: 600;">0</span>
+      </button>
+    </div>
+    <div class="reading-time" style="display: flex; align-items: center; gap: 6px; color: #777; font-size: 0.95rem;">
+      <span style="opacity: 0.6;">⏱</span>
+      <span id="reading-time-post">5 dk okuma</span>
+    </div>
+    <div class="view-count" style="display: flex; align-items: center; gap: 6px; color: #777; font-size: 0.95rem;">
+      <span style="opacity: 0.6;">👁</span>
+      <span class="view-num" id="views-post">0</span>
+    </div>
+  </div>
+
+  <div class="post-tags" style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+    <span class="tag">Web Geliştirme</span>
+  </div>
+
+  <div class="share-buttons" style="display: flex; gap: 8px; margin-bottom: 25px;">
+    <button class="share-btn facebook" onclick="shareOnFacebook('Yeni Başlayanlar İçin Web Geliştirme Rehberi')">
+      Facebook
+    </button>
+    <button class="share-btn twitter" onclick="shareOnTwitter('Yeni Başlayanlar İçin Web Geliştirme Rehberi')">
+      Twitter
+    </button>
+    <button class="share-btn linkedin" onclick="shareOnLinkedIn('Yeni Başlayanlar İçin Web Geliştirme Rehberi')">
+      LinkedIn
+    </button>
+  </div>
+
+  <p>Web geliştirme, günümüzde en popüler ve yaratıcı alanlardan biridir. 
+  Bu alanda ilerlemek isteyen herkesin temel olarak HTML, CSS ve JavaScript öğrenmesi gerekir. 
+  Bu üç teknoloji, modern web sitelerinin temel yapı taşlarını oluşturur.</p>
+
+  <h2>1. HTML: Yapıyı Oluşturmak</h2>
+  <p>HTML (HyperText Markup Language), bir web sayfasının iskeletini oluşturur. 
+  Sayfa başlıkları, paragraflar, bağlantılar, resimler ve listeler HTML etiketleri ile tanımlanır.</p>
+
+  <h2>2. CSS: Görselliği Kazandırmak</h2>
+  <p>CSS (Cascading Style Sheets), sayfanın renklerini, yazı tiplerini, arka planını ve düzenini belirler. 
+  CSS sayesinde web siteleri daha profesyonel ve estetik görünür.</p>
+
+  <h2>3. JavaScript: Etkileşimi Sağlamak</h2>
+  <p>JavaScript, kullanıcıyla etkileşime giren dinamik web sayfaları oluşturmak için kullanılır. 
+  Butonlar, formlar, animasyonlar ve canlı içerikler genellikle JavaScript ile yapılır.</p>
+
+  <blockquote style="border-left:4px solid #00bcd4; padding-left:12px; color:#888;">
+    "Bir geliştirici olmanın en güzel yanı, fikirlerini kodla gerçeğe dönüştürebilmektir."
+  </blockquote>
+
+  <p>Sonuç olarak, bu üç temel dili öğrenmek seni web geliştirme yolculuğunda güçlü bir başlangıca götürür. 
+  İlerleyen süreçte React, Node.js gibi teknolojilere geçebilirsin. 
+  Önemli olan her gün küçük adımlarla ilerlemektir.</p>
+  </div>
+
+    <section id="relatedPosts" class="related-section"></section>
+  </main>
+
+  <section id="commentsSection" class="comments-section">
+    <h2>Yorumlar</h2>
+
+    <div id="commentList" class="comment-list"></div>
+
+    <form id="commentForm" class="comment-form">
+      <input type="text" id="commentName" placeholder="Adınız" required>
+      <textarea id="commentText" placeholder="Yorumunuzu yazın..." required></textarea>
+      <button type="submit" class="btn">Gönder</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>Berat Özsoy | Pınarhisar MYO</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/posts-data.js"></script>
+  <script src="js/postDetail.js"></script>
+
+  <script>
+    // Kısa süreli fullscreen loader (1 saniye)
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('fullscreenLoader');
+      if (loader) {
+        setTimeout(() => {
+          loader.classList.add('fade-out');
+          setTimeout(() => {
+            loader.style.display = 'none';
+          }, 500);
+        }, 1000);
+      }
+    });
+
+    // Beğeni sistemi
+    function toggleLike(postId) {
+      let likes = JSON.parse(localStorage.getItem('likes') || '{}');
+      
+      if (likes[postId]) {
+        likes[postId] = false;
+        document.getElementById(`likes-${postId}`).textContent = parseInt(document.getElementById(`likes-${postId}`).textContent) - 1;
+      } else {
+        likes[postId] = true;
+        document.getElementById(`likes-${postId}`).textContent = parseInt(document.getElementById(`likes-${postId}`).textContent) + 1;
+      }
+      
+      localStorage.setItem('likes', JSON.stringify(likes));
+      
+      // Buton animasyonu
+      const button = event.target.closest('.like-btn');
+      button.classList.add('liked-animation');
+      setTimeout(() => button.classList.remove('liked-animation'), 500);
+    }
+    
+    // Sayfa yüklendiğinde beğenileri yükle
+    document.addEventListener('DOMContentLoaded', () => {
+      const likes = JSON.parse(localStorage.getItem('likes') || '{}');
+      Object.keys(likes).forEach(postId => {
+        if (likes[postId] && document.getElementById(`likes-${postId}`)) {
+          let count = parseInt(document.getElementById(`likes-${postId}`).textContent);
+          document.getElementById(`likes-${postId}`).textContent = count + 1;
+        }
+      });
+    });
+  </script>
+
+  <script>
+    // Okuma Progress Bar
+    function updateProgressBar() {
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollProgress = (scrollTop / (documentHeight - windowHeight)) * 100;
+      
+      const progressBar = document.getElementById('progressBar');
+      if (progressBar) {
+        progressBar.style.width = scrollProgress + '%';
+      }
+    }
+
+    window.addEventListener('scroll', updateProgressBar);
+    window.addEventListener('load', updateProgressBar);
+
+    // Sosyal Medya Paylaşım Fonksiyonları
+    function shareOnFacebook(title) {
+      const url = window.location.href;
+      const text = `${title} - Berat Özsoy Teknoloji Blog`;
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function shareOnTwitter(title) {
+      const url = window.location.href;
+      const text = `${title} - @BeratOzsoy`;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+    }
+
+    function shareOnLinkedIn(title) {
+      const url = window.location.href;
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
+    }
+
+    // Görüntülenme Sayacı
+    window.addEventListener('load', () => {
+      const viewCount = localStorage.getItem('postViewCount') || 0;
+      const newCount = parseInt(viewCount) + 1;
+      localStorage.setItem('postViewCount', newCount);
+      const viewEl = document.getElementById('views-post');
+      if (viewEl) {
+        viewEl.textContent = newCount;
+      }
+    });
+  </script>
+
+  <!-- Yeni Yorum Sistemi ve Favoriler -->
+  <section class="comments-section" id="commentsSection">
+    <div id="commentsContainer"></div>
+  </section>
+
+  <!-- Yazar Kutusu ve İlgili Yazılar -->
+  <section class="author-related-section">
+    <div id="authorBox"></div>
+    <div id="relatedPostsSlider"></div>
+  </section>
+
+  <script type="module">
+    import { CommentsComponent } from './js/components/comments.js';
+    import { favoriteService } from './js/services/favoriteService.js';
+
+    // Mevcut postId'yi al
+    const urlParams = new URLSearchParams(window.location.search);
+    const postId = urlParams.get("id") || "post-1";
+
+    // Yorum bileşenini başlat
+    const comments = new CommentsComponent(postId, 'commentsContainer');
+    comments.init();
+
+    // Favori butonunu ekle
+    (function injectFavoriteButton() {
+      const actions = document.querySelector('.post-actions');
+      if (!actions) return;
+      if (actions.querySelector('.favorite-btn')) return;
+
+      const btn = document.createElement('button');
+      btn.className = 'favorite-btn';
+      btn.innerHTML = '★ Favorilere Ekle';
+
+      const updateState = async () => {
+        const isFav = await favoriteService.isFavorite(postId);
+        btn.classList.toggle('active', isFav);
+        btn.innerHTML = isFav ? '★ Favorilerde' : '☆ Favorilere Ekle';
+      };
+
+      btn.addEventListener('click', async () => {
+        try {
+          await favoriteService.toggleFavorite(postId);
+          updateState();
+        } catch (err) {
+          alert('Favori işlemi başarısız: ' + err.message);
+        }
+      });
+
+      actions.appendChild(btn);
+      updateState();
+    })();
+  </script>
+
+</body>
+</html>

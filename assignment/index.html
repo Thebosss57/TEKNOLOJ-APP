@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&#214;&#287;renci Uygulamas&#305;</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="appBar">
+        <span id="appBarTitle"></span>
+        <input type="search" id="appBarSearch" placeholder="Al&#305;nacak ara..." />
+    </header>
+    <main>
+        <section id="homeView" class="view active">
+            <div class="intro-card">
+                <h1>&#214;deve Ho&#351; Geldiniz</h1>
+                <p>Alt men&#252;deki ikonlar&#305; kullanarak uygulamadan &#231;&#305;kabilir, hesap makinesine gidebilir veya al&#305;nacaklar listesine ula&#351;abilirsiniz.</p>
+            </div>
+            <nav class="bottom-nav">
+                <button data-action="exit" aria-label="&#199;&#305;k&#305;&#351;">
+                    <span class="icon">&#x2716;</span>
+                    <span>&#199;&#305;k&#305;&#351;</span>
+                </button>
+                <button data-target="calculatorView" aria-label="Hesap Makinesi">
+                    <span class="icon">&#x1F522;</span>
+                    <span>Hesap</span>
+                </button>
+                <button data-target="shoppingView" aria-label="Al&#305;nacaklar">
+                    <span class="icon">&#x1F6D2;</span>
+                    <span>Al&#305;nacaklar</span>
+                </button>
+            </nav>
+        </section>
+
+        <section id="calculatorView" class="view" aria-hidden="true">
+            <div class="card">
+                <h2>Hesap Makinesi</h2>
+                <form id="calcForm">
+                    <label>
+                        &#304;lk Say&#305;
+                        <input type="number" id="firstNumber" required>
+                    </label>
+                    <label>
+                        &#304;kinci Say&#305;
+                        <input type="number" id="secondNumber" required>
+                    </label>
+                    <label>
+                        &#304;&#351;lem
+                        <select id="operator">
+                            <option value="add">Toplama</option>
+                            <option value="subtract">&#199;&#305;karma</option>
+                            <option value="multiply">&#199;arpma</option>
+                            <option value="divide">B&#246;lme</option>
+                        </select>
+                    </label>
+                    <button type="submit">Hesapla</button>
+                </form>
+                <div id="calcResult" class="result-display">Hen&#252;z hesap yap&#305;lmad&#305;.</div>
+                <button id="transferButton" class="primary" disabled>Sonu&#231;lar&#305; Aktar</button>
+            </div>
+        </section>
+
+        <section id="resultsView" class="view" aria-hidden="true">
+            <div class="card">
+                <h2>Sonu&#231;lar</h2>
+                <p id="resultText">Hesap makinesinden gelen sonu&#231; burada g&#246;r&#252;necek.</p>
+                <button class="secondary" data-target="homeView">Anasayfaya D&#246;n</button>
+            </div>
+        </section>
+
+        <section id="shoppingView" class="view" aria-hidden="true">
+            <div class="card">
+                <div id="shoppingList" class="shopping-list"></div>
+                <button class="secondary" data-target="homeView">Anasayfaya D&#246;n</button>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "Berat Özsoy | Teknoloji Blog",
+  "short_name": "Teknoloji Blog",
+  "description": "Teknoloji ve yazılım dünyasından ipuçları, eğitim içerikleri ve kişisel blog yazıları",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#667eea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/images/profile.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/profile.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "technology", "blog"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Ana Sayfa",
+      "short_name": "Ana Sayfa",
+      "description": "Blog ana sayfasına git",
+      "url": "/",
+      "icons": [{ "src": "assets/images/profile.jpg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Kategoriler",
+      "short_name": "Kategoriler",
+      "description": "Kategorilere göz at",
+      "url": "/categories.html",
+      "icons": [{ "src": "assets/images/profile.jpg", "sizes": "192x192" }]
+    }
+  ]
+}
+

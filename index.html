@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berat Özsoy | Teknoloji Blog</title>
+
+<meta name="description" content="Teknoloji ve yazılım dünyasından ipuçları, eğitim içerikleri ve kişisel blog yazıları.">
+<meta name="keywords" content="blog, yazılım, teknoloji, web geliştirme, HTML, CSS, JavaScript">
+<meta property="og:title" content="Berat Özsoy | Teknoloji Blog">
+<meta property="og:description" content="Web geliştirme ve teknoloji üzerine yazılar.">
+<meta property="og:image" content="assets/images/cover.jpg">
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" href="assets/images/profile.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="assets/images/profile.jpg" />
+  
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 16px;
+    }
+
+    .lang-switcher button {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-switcher button:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .lang-switcher button.active-lang {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #fff;
+    }
+    .fullscreen-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    }
+    
+    .fullscreen-loader.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .fullscreen-loader .spinner {
+      width: 80px;
+      height: 80px;
+      border: 8px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 30px;
+    }
+    
+    .fullscreen-loader h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 15px;
+      animation: pulse 1.5s ease-in-out infinite;
+      font-family: "Poppins", sans-serif;
+    }
+    
+    .fullscreen-loader p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: "Poppins", sans-serif;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  
+  <div class="fullscreen-loader" id="fullscreenLoader">
+    <div class="spinner"></div>
+    <h1>Teknoloji Blog</h1>
+    <p>Yükleniyor...</p>
+  </div>
+
+  <header class="navbar">
+    <div class="container">
+      <h1 class="logo">Berat Özsoy | Teknoloji Blog</h1>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="lang-switcher">
+          <button id="lang-tr" class="active-lang" type="button" onclick="changeLanguage('tr')">TR</button>
+          <button id="lang-en" type="button" onclick="changeLanguage('en')">EN</button>
+          <button id="lang-de" type="button" onclick="changeLanguage('de')">DE</button>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Tema değiştir">🌙</button>
+      </div>
+      <nav>
+          <ul>
+            <li><a href="index.html" class="active">Ana Sayfa</a></li>
+            <li><a href="categories.html">Kategoriler</a></li>
+            <li><a href="archive.html">Arşiv</a></li>
+            <li><a href="profile.html">Profil</a></li>
+            <li><a href="about.html">Hakkında</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+            <li><a href="giris.html" id="loginLink">Giris Yap</a></li>
+          </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Teknoloji ve Yazılım Üzerine Yazılar</h2>
+      <p>Kodlama, web geliştirme ve kişisel deneyimlerle dolu bir blog.</p>
+      <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="#subscribe">Abone Ol</a>
+        <a class="btn btn-ghost" href="categories.html">Kategorilere Bak</a>
+      </div>
+    </div>
+  </section>
+
+<section class="filter-section container">
+  <input type="text" id="searchInput" placeholder="Yazılarda ara...">
+  
+  <select id="categoryFilter">
+    <option value="all">Tüm Kategoriler</option>
+  </select>
+</section>
+
+  <section class="featured-posts container" style="position: relative; z-index: 1;">
+    <h2 style="text-align: center; margin-bottom: 50px; color: #0f172a; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; font-family: 'Playfair Display', serif;">Öne Çıkan Makaleler</h2>
+    <div id="featuredPosts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; margin-bottom: 80px;"></div>
+  </section>
+
+  <!-- Etiket Bulutu -->
+  <section class="container" style="margin-top: 20px;">
+    <div id="tagCloud"></div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="container" id="subscribe" style="margin-top: 20px;">
+    <div id="newsletterBox"></div>
+  </section>
+
+  <main class="container post-list" id="mainPostList" style="margin-top: 40px;">
+    <p style="text-align: center; color: #888;">Yükleniyor...</p>
+  </main>
+
+  <footer class="footer">
+    <p>Berat Özsoy | Pınarhisar MYO</p>
+  </footer>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+  
+  <script src="js/config.js"></script>
+  <script src="js/services/firebase.js"></script>
+  <script src="js/services/userService.js"></script>
+  <script src="js/posts-data.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <div id="google_translate_element" style="display:none;"></div>
+  <script>
+    // Google Translate başlatma
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'tr',
+        includedLanguages: 'tr,en,de',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    function setActiveLangButton(lang) {
+      ['tr', 'en', 'de'].forEach(code => {
+        const btn = document.getElementById('lang-' + code);
+        if (btn) {
+          btn.classList.toggle('active-lang', code === lang);
+        }
+      });
+    }
+
+    // Dil değiştir
+    function changeLanguage(lang) {
+      // Türkçe için sayfayı orijinal haline döndür
+      if (lang === 'tr') {
+        setActiveLangButton('tr');
+        if (window.location.href.indexOf('#googtrans') > -1) {
+          window.location.href = window.location.href.split('#googtrans')[0];
+        } else {
+          location.reload();
+        }
+        return;
+      }
+
+      setActiveLangButton(lang);
+
+      const applyTranslation = () => {
+        const combo = document.querySelector('.goog-te-combo');
+        if (!combo) {
+          setTimeout(applyTranslation, 500);
+          return;
+        }
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+      };
+
+      applyTranslation();
+    }
+
+    // Giriş linki: Google ile giriş
+    window.addEventListener('DOMContentLoaded', () => {
+      const loginLink = document.getElementById('loginLink');
+      if (loginLink && typeof socialAuth !== 'undefined') {
+        loginLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (window.location.protocol === 'file:') {
+            alert('⚠️ Google girişi için web sunucusu gereklidir!\n\nLütfen projeyi bir web sunucusu üzerinden çalıştırın (örneğin VS Code Live Server).');
+            return;
+          }
+          socialAuth.signInWithGoogle();
+        });
+      }
+    });
+  </script>
+  <!-- Google Translate -->
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script type="module">
+    import { TagCloudComponent } from './js/components/tagCloud.js';
+    import { NewsletterComponent } from './js/components/newsletter.js';
+
+    new TagCloudComponent('tagCloud').init();
+    const newsletter = new NewsletterComponent('newsletterBox');
+    newsletter.render();
+  </script>
+  
+  <!-- Service Worker Kaydı -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('Service Worker kaydedildi:', reg))
+          .catch(err => console.log('Service Worker hatası:', err));
+      });
+    }
+  </script>
+
+<script>
+  // Beğeni sistemi
+  function toggleLike(postId) {
+    let likes = JSON.parse(localStorage.getItem('likes') || '{}');
+    
+    if (likes[postId]) {
+      likes[postId] = false;
+      document.getElementById(`likes-${postId}`).textContent = parseInt(document.getElementById(`likes-${postId}`).textContent) - 1;
+    } else {
+      likes[postId] = true;
+      document.getElementById(`likes-${postId}`).textContent = parseInt(document.getElementById(`likes-${postId}`).textContent) + 1;
+    }
+    
+    localStorage.setItem('likes', JSON.stringify(likes));
+    
+    // Buton animasyonu
+    const button = event.target.closest('.like-btn');
+    button.classList.add('liked-animation');
+    setTimeout(() => button.classList.remove('liked-animation'), 500);
+  }
+  
+  // Sayfa yüklendiğinde beğenileri yükle
+  document.addEventListener('DOMContentLoaded', () => {
+    const likes = JSON.parse(localStorage.getItem('likes') || '{}');
+    Object.keys(likes).forEach(postId => {
+      if (likes[postId] && document.getElementById(`likes-${postId}`)) {
+        let count = parseInt(document.getElementById(`likes-${postId}`).textContent);
+        document.getElementById(`likes-${postId}`).textContent = count + 1;
+      }
+    });
+  });
+
+  // Tam ekran yükleniyor ekranı - 3 saniye sonra kalkacak
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('fullscreenLoader');
+    if (loader) {
+      setTimeout(() => {
+        loader.classList.add('fade-out');
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 500);
+      }, 3000);
+    }
+  });
+
+  // Okuma Progress Bar - Sayfa kaydırırken üstte çizgi
+  function updateProgressBar() {
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollProgress = (scrollTop / (documentHeight - windowHeight)) * 100;
+    
+    const progressBar = document.getElementById('progressBar');
+    if (progressBar) {
+      progressBar.style.width = scrollProgress + '%';
+    }
+  }
+
+  window.addEventListener('scroll', updateProgressBar);
+  window.addEventListener('load', updateProgressBar);
+
+  // Sosyal Medya Paylaşım Fonksiyonları
+  function shareOnFacebook(title) {
+    const url = window.location.href;
+    const text = `${title} - Berat Özsoy Teknoloji Blog`;
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  function shareOnTwitter(title) {
+    const url = window.location.href;
+    const text = `${title} - @BeratOzsoy`;
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+  }
+
+  function shareOnLinkedIn(title) {
+    const url = window.location.href;
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
+  }
+
+  // Görüntülenme Sayacı
+  window.addEventListener('load', () => {
+    const viewCounts = JSON.parse(localStorage.getItem('viewCounts') || '{}');
+    
+    document.querySelectorAll('.view-num').forEach((el, index) => {
+      const postId = index + 1;
+      if (!viewCounts[postId]) {
+        viewCounts[postId] = 0;
+      }
+      viewCounts[postId]++;
+      el.textContent = viewCounts[postId];
+      localStorage.setItem('viewCounts', JSON.stringify(viewCounts));
+    });
+  });
+</script>
+
+<button id="scrollTopBtn" class="scroll-top">⬆️</button>
+
+</body>
+</html>
